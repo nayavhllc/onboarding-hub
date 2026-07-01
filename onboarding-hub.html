@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome aboard — Vinayaka Hospitality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --violet:#6d28c9;
+    --violet-700:#5b21a6;
+    --orchid:#9b1fbe;
+    --indigo:#131340;
+    --canvas:#faf9fc;
+    --lilac:#f1e9fb;
+    --sky:#eaf2fc;
+    --border:#e4def2;
+    --white:#ffffff;
+    --gradient: linear-gradient(135deg, var(--orchid), var(--violet), var(--indigo));
+    --shadow-sm: 0 2px 10px rgba(109,40,201,0.08);
+    --shadow-md: 0 8px 24px rgba(109,40,201,0.12);
+    --r-control:14px;
+    --r-card:18px;
+    --r-hero:24px;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--canvas);
+    color:var(--indigo);
+    font-family:'Roboto', 'Aptos', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Libre Baskerville', serif;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:11px;
+    font-weight:700;
+    color:var(--violet);
+  }
+  a{color:var(--violet-700); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 24px 80px;
+  }
+
+  /* ---------- Top nav ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 24px;
+    max-width:1200px;
+    margin:0 auto;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Libre Baskerville', serif;
+    font-weight:700;
+    font-size:18px;
+  }
+  .brand-mark{
+    width:34px;height:34px;border-radius:999px;
+    background:var(--gradient);
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-size:14px;font-weight:700;
+    font-family:'Libre Baskerville', serif;
+  }
+  .picker-group{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .picker{
+    display:flex; align-items:center; gap:8px;
+  }
+  .picker label{font-size:13px; font-weight:600; color:#5b5b7a; white-space:nowrap;}
+  select#roleSelect{
+    appearance:none;
+    border:1.5px solid var(--border);
+    background:var(--white);
+    border-radius:var(--r-control);
+    padding:10px 36px 10px 14px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--indigo);
+    cursor:pointer;
+    box-shadow:var(--shadow-sm);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d28c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+  }
+  .property-combo{
+    position:relative;
+  }
+  #propertyInput{
+    border:1.5px solid var(--border);
+    background:var(--white);
+    border-radius:var(--r-control);
+    padding:10px 14px 10px 36px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--indigo);
+    box-shadow:var(--shadow-sm);
+    width:220px;
+  }
+  .property-combo svg.search-icon{
+    position:absolute;
+    left:12px; top:50%;
+    transform:translateY(-50%);
+    color:var(--violet);
+    pointer-events:none;
+  }
+  .property-dropdown{
+    position:absolute;
+    top:calc(100% + 6px);
+    left:0;
+    width:260px;
+    max-height:260px;
+    overflow-y:auto;
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:var(--r-card);
+    box-shadow:var(--shadow-md);
+    z-index:50;
+    display:none;
+  }
+  .property-dropdown.open{display:block;}
+  .property-option{
+    padding:10px 14px;
+    font-size:13.5px;
+    cursor:pointer;
+    border-bottom:1px solid var(--border);
+  }
+  .property-option:last-child{border-bottom:none;}
+  .property-option:hover, .property-option.active{
+    background:var(--lilac);
+  }
+  .property-option .prop-city{
+    font-size:11.5px; color:#8b86a8; margin-left:4px;
+  }
+  .property-empty{
+    padding:14px; font-size:13px; color:#9b96b8; text-align:center;
+  }
+
+  select#roleSelect:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--violet);
+    outline-offset:2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--gradient);
+    border-radius:var(--r-hero);
+    margin:0 24px 24px;
+    max-width:1152px;
+    margin-left:auto;margin-right:auto;
+    padding:40px;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:32px;
+    flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-text .eyebrow{color:rgba(255,255,255,0.85);}
+  .hero h1{
+    font-size:32px;
+    margin:8px 0 8px;
+    max-width:480px;
+  }
+  .hero p{
+    margin:0;
+    opacity:0.92;
+    max-width:440px;
+    font-size:15px;
+    line-height:1.5;
+  }
+  .ring-wrap{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:var(--r-card);
+    padding:16px 20px;
+    backdrop-filter:blur(2px);
+  }
+  .ring-label{font-size:13px; opacity:0.9; line-height:1.4;}
+  .ring-label strong{display:block; font-size:22px; font-family:'Libre Baskerville', serif;}
+
+  svg.progress-ring circle{
+    transition: stroke-dashoffset 400ms ease-out;
+  }
+
+  /* ---------- Property essentials strip ---------- */
+  .essentials{
+    max-width:1152px;
+    margin:0 auto 40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:14px;
+    padding:0 24px;
+  }
+  .essential-card{
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:var(--r-card);
+    padding:16px 18px;
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .essential-card svg{color:var(--violet); flex-shrink:0; margin-top:2px;}
+  .essential-label{font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#8b86a8; font-weight:700;}
+  .essential-value{font-size:13.5px; font-weight:600; margin-top:2px; line-height:1.4;}
+
+  /* ---------- Section headers ---------- */
+  .section{margin-top:48px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .section-head h2{
+    font-size:24px;
+    margin:0;
+  }
+  .section-sub{
+    font-size:13px;
+    color:#5b5b7a;
+  }
+
+  /* ---------- Checklist ---------- */
+  .week-group{
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:var(--r-card);
+    margin-bottom:16px;
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+  }
+  .week-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 20px;
+    cursor:pointer;
+    background:var(--lilac);
+  }
+  .week-head h3{
+    margin:0;
+    font-size:16px;
+    font-family:'Roboto', sans-serif;
+    font-weight:600;
+  }
+  .week-progress-text{
+    font-size:12px;
+    color:var(--violet-700);
+    font-weight:600;
+  }
+  .week-body{
+    padding:6px 20px 14px;
+  }
+  .task-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:12px 4px;
+    border-bottom:1px solid var(--border);
+  }
+  .task-row:last-child{border-bottom:none;}
+  .task-row.hidden-role{display:none;}
+  .task-check{
+    width:22px;height:22px;
+    border-radius:8px;
+    border:1.5px solid var(--border);
+    background:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+    margin-top:2px;
+    transition:all 150ms ease-out;
+  }
+  .task-check.checked{
+    background:var(--gradient);
+    border-color:transparent;
+  }
+  .task-check svg{width:14px;height:14px; color:white; opacity:0; transition:opacity 120ms;}
+  .task-check.checked svg{opacity:1;}
+  .task-main{flex:1;}
+  .task-title{
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--indigo);
+  }
+  .task-title.done{
+    text-decoration:line-through;
+    color:#9b96b8;
+  }
+  .task-tag{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-top:5px;
+    background:var(--sky);
+    color:var(--violet-700);
+  }
+  .task-tag.everyone{background:var(--lilac); color:var(--orchid);}
+
+  /* ---------- Resource grid ---------- */
+  .resource-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:16px;
+  }
+  .resource-card{
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:var(--r-card);
+    padding:20px;
+    box-shadow:var(--shadow-sm);
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  .resource-card:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-md);
+  }
+  .resource-card.hidden-role{display:none;}
+  .resource-icon{
+    width:40px;height:40px;
+    border-radius:12px;
+    background:var(--sky);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:12px;
+    color:var(--violet);
+  }
+  .resource-card h4{
+    margin:0 0 6px;
+    font-size:15px;
+    font-family:'Roboto', sans-serif;
+    font-weight:600;
+  }
+  .resource-card p{
+    margin:0 0 12px;
+    font-size:13px;
+    color:#5b5b7a;
+    line-height:1.5;
+  }
+  .resource-link{
+    font-size:13px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+  }
+
+  /* ---------- Training tracker ---------- */
+  .training-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .training-card{
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:var(--r-card);
+    padding:18px 20px;
+    box-shadow:var(--shadow-sm);
+  }
+  .training-card.hidden-role{display:none;}
+  .training-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+    gap:12px;
+  }
+  .training-top h4{
+    margin:0;
+    font-size:15px;
+    font-weight:600;
+  }
+  .training-pct{
+    font-size:13px;
+    font-weight:700;
+    color:var(--violet-700);
+    flex-shrink:0;
+  }
+  .bar-track{
+    height:8px;
+    background:var(--lilac);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    background:var(--gradient);
+    border-radius:999px;
+    transition:width 400ms ease-out;
+  }
+  .training-slider{
+    width:100%;
+    margin-top:10px;
+    accent-color:var(--violet);
+  }
+
+  /* ---------- Contacts ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:16px;
+  }
+  .contact-card{
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:var(--r-card);
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:var(--shadow-sm);
+  }
+  .avatar{
+    width:44px;height:44px;
+    border-radius:999px;
+    background:var(--gradient);
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-family:'Libre Baskerville', serif;
+    flex-shrink:0;
+  }
+  .contact-name{font-size:14px; font-weight:600;}
+  .contact-role{font-size:12px; color:#5b5b7a;}
+
+  /* ---------- Note ---------- */
+  .note-card{
+    background:var(--lilac);
+    border-radius:var(--r-card);
+    padding:24px 28px;
+    border:1px solid var(--border);
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .note-card svg{color:var(--orchid); flex-shrink:0; margin-top:2px;}
+  .note-card p{margin:0; font-size:14px; line-height:1.6; color:var(--indigo);}
+  .note-card .serif{font-style:italic; font-size:15px;}
+
+  footer{
+    text-align:center;
+    padding:32px 0 8px;
+    font-size:12px;
+    color:#9b96b8;
+  }
+
+  @media (max-width: 640px){
+    .hero{padding:28px; flex-direction:column; align-items:flex-start;}
+    .topbar{flex-direction:column; align-items:flex-start;}
+    #propertyInput{width:100%;}
+    .property-dropdown{width:100%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">HM</div>
+    Vinayaka Hospitality
+  </div>
+  <div class="picker-group">
+    <div class="picker property-combo">
+      <label for="propertyInput">Property</label>
+      <div style="position:relative;">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="propertyInput" placeholder="Search properties…" autocomplete="off">
+        <div class="property-dropdown" id="propertyDropdown"></div>
+      </div>
+    </div>
+    <div class="picker">
+      <label for="roleSelect">Role</label>
+      <select id="roleSelect">
+        <option value="all">Everyone (all roles)</option>
+        <option value="frontdesk">Front desk &amp; guest services</option>
+        <option value="housekeeping">Housekeeping</option>
+        <option value="fnb">Food &amp; beverage</option>
+        <option value="maintenance">Maintenance &amp; engineering</option>
+        <option value="management">Management</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Onboarding hub</div>
+    <h1>Welcome to <span id="heroPropertyName">the team</span>.</h1>
+    <p>Everything you need for your first four weeks lives here — your checklist, key resources, and the people ready to help at your property.</p>
+  </div>
+  <div class="ring-wrap">
+    <svg class="progress-ring" width="72" height="72" viewBox="0 0 72 72">
+      <circle cx="36" cy="36" r="30" stroke="rgba(255,255,255,0.25)" stroke-width="8" fill="none"/>
+      <circle id="ringFill" cx="36" cy="36" r="30" stroke="white" stroke-width="8" fill="none"
+        stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5"
+        transform="rotate(-90 36 36)"/>
+    </svg>
+    <div class="ring-label">Overall progress<strong id="overallPct">0%</strong></div>
+  </div>
+</div>
+
+<div class="essentials" id="essentialsStrip"></div>
+
+<div class="wrap">
+
+  <!-- CHECKLIST -->
+  <div class="section" id="checklistSection">
+    <div class="section-head">
+      <h2>Your checklist</h2>
+      <div class="section-sub">Tap a task to mark it complete</div>
+    </div>
+    <div id="weeksContainer"></div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Docs &amp; policies</h2>
+      <div class="section-sub">Everything worth bookmarking</div>
+    </div>
+    <div class="resource-grid" id="resourceGrid"></div>
+  </div>
+
+  <!-- TRAINING -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Training &amp; certifications</h2>
+      <div class="section-sub">Drag each slider as you complete a module</div>
+    </div>
+    <div class="training-list" id="trainingList"></div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Your people</h2>
+      <div class="section-sub" id="contactsSub">Reach out any time — no question is too small</div>
+    </div>
+    <div class="contact-grid" id="contactGrid"></div>
+  </div>
+
+  <!-- NOTE -->
+  <div class="section">
+    <div class="note-card">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 7.65l.77.78L12 20.66l7.65-7.65.77-.78a5.4 5.4 0 0 0 0-7.65z"></path></svg>
+      <p class="serif">"We're genuinely glad you're here. Take your time, ask lots of questions, and know that every person on this list wants to see you thrive." — the Vinayaka team</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>Your progress is saved automatically on this device.</footer>
+
+<script>
+lucide.createIcons();
+
+// ---------- Properties ----------
+const properties = [
+  {id:"riverside-austin", name:"Riverside Hotel", city:"Austin, TX", wifi:"Riverside-Guest", emergency:"(512) 555-0142"},
+  {id:"harborview-boston", name:"Harborview Suites", city:"Boston, MA", wifi:"Harborview-Guest", emergency:"(617) 555-0198"},
+  {id:"sundial-phoenix", name:"Sundial Resort", city:"Phoenix, AZ", wifi:"Sundial-Guest", emergency:"(602) 555-0176"},
+  {id:"maple-portland", name:"Maple Grove Inn", city:"Portland, OR", wifi:"MapleGrove-Guest", emergency:"(503) 555-0121"},
+  {id:"lakeshore-chicago", name:"Lakeshore Grand", city:"Chicago, IL", wifi:"Lakeshore-Guest", emergency:"(312) 555-0187"},
+  {id:"palmetto-charleston", name:"Palmetto House", city:"Charleston, SC", wifi:"Palmetto-Guest", emergency:"(843) 555-0134"},
+  {id:"summit-denver", name:"Summit Lodge", city:"Denver, CO", wifi:"Summit-Guest", emergency:"(303) 555-0159"},
+  {id:"bayview-miami", name:"Bayview Palms", city:"Miami, FL", wifi:"Bayview-Guest", emergency:"(305) 555-0163"},
+  {id:"cedar-nashville", name:"Cedar Row Hotel", city:"Nashville, TN", wifi:"CedarRow-Guest", emergency:"(615) 555-0148"},
+  {id:"union-seattle", name:"Union Square Hotel", city:"Seattle, WA", wifi:"UnionSq-Guest", emergency:"(206) 555-0175"},
+  {id:"desertwind-santafe", name:"Desert Wind Inn", city:"Santa Fe, NM", wifi:"DesertWind-Guest", emergency:"(505) 555-0129"},
+  {id:"oldtown-savannah", name:"Old Town Manor", city:"Savannah, GA", wifi:"OldTown-Guest", emergency:"(912) 555-0192"},
+];
+
+// deterministic name pools so each property gets its own contacts without repeating source data
+const firstNames = ["Priya","Marcus","Sasha","Devon","Elena","Marco","Tariq","Rina","Ines","Owen","Nadia","Jules","Ravi","Colette","Ben","Yara"];
+const lastNames = ["Anand","Webb","Lin","Ruiz","Cho","Alves","Osei","Patel","Moreau","Bennett","Farouk","Kim","Desai","Novak","Hart","Suleiman"];
+function hash(str){ let h=0; for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; } return h; }
+function nameFor(seedStr, offset){
+  const h = hash(seedStr + offset);
+  return firstNames[h % firstNames.length] + " " + lastNames[(h >> 4) % lastNames.length];
+}
+function contactsForProperty(prop){
+  return [
+    {name:nameFor(prop.id,1), role:"General manager", role_key:"management"},
+    {name:nameFor(prop.id,2), role:"HR partner", role_key:"all"},
+    {name:nameFor(prop.id,3), role:"Onboarding buddy", role_key:"all"},
+    {name:nameFor(prop.id,4), role:"Front desk supervisor", role_key:"frontdesk"},
+    {name:nameFor(prop.id,5), role:"Housekeeping supervisor", role_key:"housekeeping"},
+    {name:nameFor(prop.id,6), role:"F&B manager", role_key:"fnb"},
+    {name:nameFor(prop.id,7), role:"Chief engineer", role_key:"maintenance"},
+  ];
+}
+
+// ---------- Tasks / resources / trainings (role-based, apply at every property) ----------
+const tasks = [
+  {week:1, title:"Get your building badge and Wi-Fi access set up", role:"all"},
+  {week:1, title:"Complete HR paperwork &amp; tax forms", role:"all"},
+  {week:1, title:"Get your uniform &amp; name badge fitted", role:"all"},
+  {week:1, title:"Meet your manager and onboarding buddy", role:"all"},
+  {week:1, title:"Tour the property, back-of-house, and break areas", role:"all"},
+  {week:1, title:"Shadow a full shift at the front desk", role:"frontdesk"},
+  {week:1, title:"Learn the property management system (PMS) basics", role:"frontdesk"},
+  {week:1, title:"Review room inventory &amp; cleaning standards", role:"housekeeping"},
+  {week:1, title:"Learn chemical safety &amp; cart setup", role:"housekeeping"},
+  {week:1, title:"Shadow a shift in the kitchen or dining room", role:"fnb"},
+  {week:1, title:"Review allergen &amp; food safety basics", role:"fnb"},
+  {week:1, title:"Walk the building's mechanical &amp; utility rooms", role:"maintenance"},
+  {week:1, title:"Review preventative maintenance schedule", role:"maintenance"},
+  {week:1, title:"Meet your direct reports and department heads", role:"management"},
+
+  {week:2, title:"Complete Brand Standards training", role:"all"},
+  {week:2, title:"Learn guest recovery &amp; complaint handling", role:"frontdesk"},
+  {week:2, title:"Practice check-in / check-out on live bookings", role:"frontdesk"},
+  {week:2, title:"Learn deep-clean vs. turnover clean standards", role:"housekeeping"},
+  {week:2, title:"Get certified on lost &amp; found procedure", role:"housekeeping"},
+  {week:2, title:"Learn the POS system end to end", role:"fnb"},
+  {week:2, title:"Practice a full table-service sequence", role:"fnb"},
+  {week:2, title:"Shadow a work order from request to close", role:"maintenance"},
+  {week:2, title:"Review budget &amp; scheduling tools", role:"management"},
+  {week:2, title:"Sit in on a department huddle you'll be running", role:"management"},
+
+  {week:3, title:"Complete Safety &amp; Emergency Procedures training", role:"all"},
+  {week:3, title:"Run a solo shift with buddy nearby for support", role:"frontdesk"},
+  {week:3, title:"Take on a full room block independently", role:"housekeeping"},
+  {week:3, title:"Run a full service section solo", role:"fnb"},
+  {week:3, title:"Handle an emergency repair scenario (drill)", role:"maintenance"},
+  {week:3, title:"Lead a shift briefing solo", role:"management"},
+
+  {week:4, title:"Check in with your manager: 30-day feedback", role:"all"},
+  {week:4, title:"Finish all required certifications", role:"all"},
+  {week:4, title:"Set your first 90-day goals with your manager", role:"all"},
+];
+
+const resources = [
+  {icon:"book-open", title:"Employee handbook", desc:"Policies, benefits, and everything you agreed to on day one.", role:"all"},
+  {icon:"sparkles", title:"Brand standards guide", desc:"Our tone, look, and the guest experience we promise.", role:"all"},
+  {icon:"shield-check", title:"Safety &amp; emergency procedures", desc:"Fire, medical, and severe weather response steps.", role:"all"},
+  {icon:"shirt", title:"Uniform &amp; grooming guide", desc:"What to wear, how to wear it, and where to get it fixed.", role:"all"},
+  {icon:"monitor", title:"PMS quick-reference sheet", desc:"Check-in, check-out, and room status codes.", role:"frontdesk"},
+  {icon:"phone", title:"Guest recovery scripts", desc:"What to say when something's gone wrong.", role:"frontdesk"},
+  {icon:"spray-can", title:"Cleaning &amp; chemical safety chart", desc:"Dilution ratios and contact times, laminated for your cart.", role:"housekeeping"},
+  {icon:"clipboard-list", title:"Room inspection checklist", desc:"The exact standard every room is held to.", role:"housekeeping"},
+  {icon:"utensils", title:"Menu &amp; allergen guide", desc:"Every dish, every allergen, always current.", role:"fnb"},
+  {icon:"credit-card", title:"POS reference card", desc:"Modifiers, discounts, and split-check shortcuts.", role:"fnb"},
+  {icon:"wrench", title:"Preventative maintenance log", desc:"What gets checked, and how often.", role:"maintenance"},
+  {icon:"hard-hat", title:"Equipment safety manual", desc:"Lockout/tagout and PPE requirements by task.", role:"maintenance"},
+  {icon:"bar-chart-3", title:"Scheduling &amp; labor guide", desc:"How we build the roster and manage overtime.", role:"management"},
+  {icon:"users", title:"Performance review templates", desc:"30/60/90-day and annual review formats.", role:"management"},
+];
+
+const trainings = [
+  {title:"Guest service fundamentals", role:"all"},
+  {title:"Food safety &amp; hygiene certification", role:"all"},
+  {title:"Emergency response &amp; first aid", role:"all"},
+  {title:"PMS systems certification", role:"frontdesk"},
+  {title:"Upselling &amp; loyalty program training", role:"frontdesk"},
+  {title:"Chemical handling certification", role:"housekeeping"},
+  {title:"Deep-clean specialist training", role:"housekeeping"},
+  {title:"Alcohol service certification", role:"fnb"},
+  {title:"POS systems certification", role:"fnb"},
+  {title:"Equipment operation &amp; safety cert", role:"maintenance"},
+  {title:"Preventative maintenance systems", role:"maintenance"},
+  {title:"Leadership &amp; coaching foundations", role:"management"},
+  {title:"Scheduling &amp; labor management tools", role:"management"},
+];
+
+const roleLabels = {
+  all:"Everyone", frontdesk:"Front desk", housekeeping:"Housekeeping",
+  fnb:"Food & beverage", maintenance:"Maintenance", management:"Management"
+};
+
+// ---------- State ----------
+const STORAGE_KEY = "vinayaka_onboarding_state_v2";
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {checked:{}, training:{}, propertyId: properties[0].id};
+  }catch(e){ return {checked:{}, training:{}, propertyId: properties[0].id}; }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+let state = loadState();
+let currentProperty = properties.find(p=>p.id===state.propertyId) || properties[0];
+
+// ---------- Property combobox ----------
+const propertyInput = document.getElementById('propertyInput');
+const propertyDropdown = document.getElementById('propertyDropdown');
+
+function renderPropertyOptions(query){
+  const q = (query||"").trim().toLowerCase();
+  const matches = properties.filter(p =>
+    p.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q)
+  );
+  propertyDropdown.innerHTML = "";
+  if(matches.length === 0){
+    propertyDropdown.innerHTML = `<div class="property-empty">No properties match "${query}"</div>`;
+  } else {
+    matches.forEach(p=>{
+      const opt = document.createElement('div');
+      opt.className = 'property-option';
+      opt.dataset.id = p.id;
+      opt.innerHTML = `${p.name}<span class="prop-city">${p.city}</span>`;
+      opt.addEventListener('click', ()=> selectProperty(p.id));
+      propertyDropdown.appendChild(opt);
+    });
+  }
+  propertyDropdown.classList.add('open');
+}
+
+function selectProperty(id){
+  const p = properties.find(x=>x.id===id);
+  if(!p) return;
+  currentProperty = p;
+  state.propertyId = p.id;
+  saveState();
+  propertyInput.value = `${p.name} — ${p.city}`;
+  propertyDropdown.classList.remove('open');
+  renderAll();
+}
+
+propertyInput.addEventListener('focus', ()=> renderPropertyOptions(""));
+propertyInput.addEventListener('input', ()=> renderPropertyOptions(propertyInput.value.includes('—') ? "" : propertyInput.value));
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.property-combo')) propertyDropdown.classList.remove('open');
+});
+
+// ---------- Render essentials strip ----------
+function renderEssentials(){
+  const p = currentProperty;
+  document.getElementById('heroPropertyName').textContent = p.name;
+  const strip = document.getElementById('essentialsStrip');
+  strip.innerHTML = `
+    <div class="essential-card">
+      <i data-lucide="map-pin" width="18" height="18"></i>
+      <div><div class="essential-label">Location</div><div class="essential-value">${p.city}</div></div>
+    </div>
+    <div class="essential-card">
+      <i data-lucide="wifi" width="18" height="18"></i>
+      <div><div class="essential-label">Staff Wi-Fi</div><div class="essential-value">${p.wifi}</div></div>
+    </div>
+    <div class="essential-card">
+      <i data-lucide="phone-call" width="18" height="18"></i>
+      <div><div class="essential-label">Property emergency line</div><div class="essential-value">${p.emergency}</div></div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+// ---------- Render checklist ----------
+const weeksContainer = document.getElementById('weeksContainer');
+const weekNums = [1,2,3,4];
+function taskId(w,i){ return `w${w}_t${i}`; }
+
+function renderWeeks(){
+  weeksContainer.innerHTML = "";
+  weekNums.forEach(w=>{
+    const weekTasks = tasks.filter(t=>t.week===w);
+    const group = document.createElement('div');
+    group.className = 'week-group';
+    group.innerHTML = `
+      <div class="week-head">
+        <h3>Week ${w}</h3>
+        <div class="week-progress-text" data-week="${w}"></div>
+      </div>
+      <div class="week-body" data-week-body="${w}"></div>
+    `;
+    weeksContainer.appendChild(group);
+    const body = group.querySelector('.week-body');
+    weekTasks.forEach((t)=>{
+      const globalIdx = tasks.indexOf(t);
+      const id = taskId(w, globalIdx);
+      const checked = !!state.checked[id];
+      const row = document.createElement('div');
+      row.className = 'task-row' + (t.role !== 'all' ? ' role-item' : '');
+      row.dataset.role = t.role;
+      row.innerHTML = `
+        <div class="task-check ${checked?'checked':''}" data-id="${id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div class="task-main">
+          <div class="task-title ${checked?'done':''}">${t.title}</div>
+          <span class="task-tag ${t.role==='all'?'everyone':''}">${roleLabels[t.role]}</span>
+        </div>
+      `;
+      body.appendChild(row);
+    });
+  });
+  attachCheckHandlers();
+  updateFiltering();
+}
+
+function attachCheckHandlers(){
+  document.querySelectorAll('.task-check').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const id = el.dataset.id;
+      state.checked[id] = !state.checked[id];
+      saveState();
+      renderWeeks();
+      updateProgress();
+    });
+  });
+}
+
+// ---------- Render resources ----------
+const resourceGrid = document.getElementById('resourceGrid');
+function renderResources(){
+  resourceGrid.innerHTML = "";
+  resources.forEach(r=>{
+    const card = document.createElement('div');
+    card.className = 'resource-card';
+    card.dataset.role = r.role;
+    card.innerHTML = `
+      <div class="resource-icon"><i data-lucide="${r.icon}" width="20" height="20"></i></div>
+      <h4>${r.title}</h4>
+      <p>${r.desc}</p>
+      <span class="resource-link">Open guide <i data-lucide="arrow-up-right" width="14" height="14"></i></span>
+    `;
+    resourceGrid.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+// ---------- Render training ----------
+const trainingList = document.getElementById('trainingList');
+function renderTraining(){
+  trainingList.innerHTML = "";
+  trainings.forEach((tr, i)=>{
+    const key = `tr_${i}`;
+    const val = state.training[key] ?? 0;
+    const card = document.createElement('div');
+    card.className = 'training-card';
+    card.dataset.role = tr.role;
+    card.innerHTML = `
+      <div class="training-top">
+        <h4>${tr.title}</h4>
+        <span class="training-pct" data-pct="${key}">${val}%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" data-bar="${key}" style="width:${val}%"></div></div>
+      <input type="range" min="0" max="100" step="5" value="${val}" class="training-slider" data-slider="${key}">
+    `;
+    trainingList.appendChild(card);
+  });
+  document.querySelectorAll('.training-slider').forEach(slider=>{
+    slider.addEventListener('input', (e)=>{
+      const key = e.target.dataset.slider;
+      const val = parseInt(e.target.value,10);
+      state.training[key] = val;
+      document.querySelector(`[data-pct="${key}"]`).textContent = val + '%';
+      document.querySelector(`[data-bar="${key}"]`).style.width = val + '%';
+      saveState();
+      updateProgress();
+    });
+  });
+  updateFiltering();
+}
+
+// ---------- Render contacts (per property) ----------
+const contactGrid = document.getElementById('contactGrid');
+function renderContacts(){
+  contactGrid.innerHTML = "";
+  document.getElementById('contactsSub').textContent = `Your team at ${currentProperty.name} — reach out any time`;
+  contactsForProperty(currentProperty).forEach(c=>{
+    const initials = c.name.split(' ').map(n=>n[0]).join('');
+    const card = document.createElement('div');
+    card.className = 'contact-card';
+    card.dataset.role = c.role_key;
+    card.innerHTML = `
+      <div class="avatar">${initials}</div>
+      <div>
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-role">${c.role}</div>
+      </div>
+    `;
+    contactGrid.appendChild(card);
+  });
+  updateFiltering();
+}
+
+// ---------- Role filtering ----------
+const roleSelect = document.getElementById('roleSelect');
+function updateFiltering(){
+  const role = roleSelect.value;
+  document.querySelectorAll('[data-role]').forEach(el=>{
+    const r = el.dataset.role;
+    const show = (role === 'all') || (r === 'all') || (r === role);
+    el.classList.toggle('hidden-role', !show);
+  });
+  weekNums.forEach(w=>{
+    const rows = Array.from(document.querySelectorAll(`.week-body[data-week-body="${w}"] .task-row`))
+      .filter(r=>!r.classList.contains('hidden-role'));
+    const total = rows.length;
+    const done = rows.filter(r=>r.querySelector('.task-check').classList.contains('checked')).length;
+    const label = document.querySelector(`.week-progress-text[data-week="${w}"]`);
+    if(label) label.textContent = total ? `${done} of ${total} done` : "—";
+  });
+}
+
+// ---------- Overall progress ring ----------
+function updateProgress(){
+  const role = roleSelect.value;
+  const visibleTasks = tasks.map((t,i)=>({...t, idx:i})).filter(t=> role==='all' || t.role==='all' || t.role===role);
+  const totalTasks = visibleTasks.length;
+  const doneTasks = visibleTasks.filter(t=> state.checked[taskId(t.week, t.idx)]).length;
+
+  const visibleTrainings = trainings.map((t,i)=>({...t, idx:i})).filter(t=> role==='all' || t.role==='all' || t.role===role);
+  const trainingAvg = visibleTrainings.length
+    ? visibleTrainings.reduce((sum,t)=> sum + (state.training[`tr_${t.idx}`] ?? 0), 0) / visibleTrainings.length
+    : 0;
+
+  const taskPct = totalTasks ? (doneTasks/totalTasks*100) : 0;
+  const overall = Math.round((taskPct*0.6) + (trainingAvg*0.4));
+
+  document.getElementById('overallPct').textContent = overall + '%';
+  const circumference = 188.5;
+  const offset = circumference - (circumference * overall/100);
+  document.getElementById('ringFill').style.strokeDashoffset = offset;
+}
+
+// ---------- Init ----------
+roleSelect.addEventListener('change', ()=>{
+  updateFiltering();
+  updateProgress();
+});
+
+function renderAll(){
+  renderEssentials();
+  renderWeeks();
+  renderResources();
+  renderTraining();
+  renderContacts();
+  updateFiltering();
+  updateProgress();
+}
+
+propertyInput.value = `${currentProperty.name} — ${currentProperty.city}`;
+renderAll();
+</script>
+
+</body>
+</html>
